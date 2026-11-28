@@ -14,7 +14,8 @@ COPY src/ /var/www/html/clinicdesk/
 # Redirect the site root to the app
 RUN echo '<?php header("Location: /clinicdesk/");' > /var/www/html/index.php
 
-RUN chown -R www-data:www-data /var/www/html
+RUN mkdir -p /var/www/html/clinicdesk/public/uploads/avatars \
+    && chown -R www-data:www-data /var/www/html
 
 EXPOSE 80
 

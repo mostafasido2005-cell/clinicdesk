@@ -13,6 +13,8 @@ services:
       db:
         condition: service_healthy
     restart: unless-stopped
+    volumes:
+      - avatars:/var/www/html/clinicdesk/public/uploads/avatars
 
   db:
     image: mariadb:10.11
@@ -34,3 +36,4 @@ services:
 
 volumes:
   db_data:
+  avatars:
