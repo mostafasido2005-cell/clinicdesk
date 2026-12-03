@@ -1,7 +1,7 @@
 <?php
 // Application Settings
 define('APP_NAME', 'ClinicDesk');
-define('BASE_URL', 'http://localhost/clinicdesk');
+define('BASE_URL', ((!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) ? $_SERVER['HTTP_X_FORWARDED_PROTO'] : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http')) . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/clinicdesk'));
 define('ITEMS_PER_PAGE', 10);
 
 // Upload Settings
