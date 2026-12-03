@@ -69,8 +69,9 @@ docker compose down -v     # also delete volumes (database and uploaded avatars)
 | Database data | named volume `db_data` | persistent |
 | Uploaded avatars | named volume `avatars` | persistent |
 
-The app is served under `/clinicdesk/`, so keep the web port at `80` (the app's
-`BASE_URL` expects it).
+The app is served under `/clinicdesk/`. `BASE_URL` is detected automatically from
+the request host, so the same code works on localhost and on a remote server
+behind a proxy. Keep the web port at `80`.
 
 ### Project structure
 ```
@@ -83,6 +84,65 @@ clinicdesk/
 ├── .dockerignore
 └── .gitignore
 ```
+
+## Deploy to a VPS (Production)
+
+This section documents how the Dockerized project was deployed to a remote
+server (OS Lab - Assignment #3).
+
+### Production URL
+> **https://6b113a54131d3539c72192ad-06bd4c.node-eu-13e2.iximiuz.com/clinicdesk/**
+>
+> Note: the server is an iximiuz Labs Docker playground, so this URL is
+> temporary and only works while the session is running. Screenshots proving
+> the deployment are in `docs/screenshots/` (`a3-*.png`).
+
+### Server used
+- Provider: iximiuz Labs (Docker Playground, Ubuntu with Docker preinstalled)
+- Access: web-based terminal in the browser (no SSH client)
+- Public access: the playground's "Expose HTTP(S) port" feature (port 80, public, HTTPS off because Apache inside the container serves plain HTTP)
+
+### Steps
+1. **Create the server:** open https://labs.iximiuz.com/playgrounds/docker , sign in and start the playground. A terminal opens in the browser.
+2. **Verify (and install if missing) Git and Docker:**
+   ```bash
+   git --version
+   docker --version
+   docker compose version
+   ```
+   If Git is missing:
+   ```bash
+   sudo apt update && sudo apt install -y git
+   ```
+   If Docker is missing, install it from the official convenience script:
+   ```bash
+   curl -fsSL https://get.docker.com | sudo sh
+   ```
+3. **Clone the repository:**
+   ```bash
+   git clone https://github.com/mostafasido2005-cell/clinicdesk.git
+   cd clinicdesk
+   ```
+4. **Build and run the containers:**
+   ```bash
+   docker compose up -d --build
+   ```
+5. **Check the containers** (both should be `Up`, `healthy`):
+   ```bash
+   docker ps
+   ```
+6. **Expose port 80:** in the playground toolbar open "Expose port", enter `80`, turn **Public** on, keep **HTTPS** off and click Expose. Open the generated link and add `/clinicdesk/` if needed.
+7. **Log in** with a demo account (see the Demo Accounts table) and confirm the dashboard loads.
+
+### Deployment screenshots
+| Step | File |
+|------|------|
+| Git and Docker verification | `docs/screenshots/a3-01-install-verification.png` |
+| Cloning the repo | `docs/screenshots/a3-02-clone-repo.png` |
+| Docker build | `docs/screenshots/a3-03-docker-build.png` |
+| Running containers | `docs/screenshots/a3-04-running-container.png` |
+| Login page on the public URL | `docs/screenshots/a3-05a-login-page.png` |
+| Project running on the public URL | `docs/screenshots/a3-05-project-running.png` |
 
 ## Installation (XAMPP, without Docker)
 Requirements: PHP 8.0+, MySQL 5.7+, XAMPP, a web browser.
